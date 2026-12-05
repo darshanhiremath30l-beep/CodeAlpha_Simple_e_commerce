@@ -1,0 +1,384 @@
+/* ==========================================================
+   NovaCart - Responsive overrides
+   ----------------------------------------------------------
+   Base styles in style.css target desktop. These breakpoints
+   adapt the layout for laptops, tablets and phones.
+   1100px  small laptops
+   1024px  tablets landscape (header switches to menu)
+   900px   tablets portrait
+   768px   large phones
+   560px   phones
+   ========================================================== */
+
+/* Small laptops ------------------------------------------- */
+@media (max-width: 1100px) {
+  .category-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero__card {
+    left: var(--space-4);
+  }
+}
+
+/* Tablet landscape: collapse navigation into menu --------- */
+@media (max-width: 1024px) {
+  .header__inner {
+    gap: var(--space-4);
+  }
+
+  .nav,
+  .header__actions .auth-links {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-grid;
+  }
+
+  .mobile-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: var(--space-4) var(--space-5) var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
+    box-shadow: var(--shadow-md);
+  }
+
+  .mobile-panel.is-open {
+    display: block;
+  }
+
+  .mobile-panel .nav__list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .mobile-panel .nav__link {
+    display: block;
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--fs-base);
+  }
+
+  .mobile-panel .nav__link::after {
+    display: none;
+  }
+
+  .mobile-panel .nav__link.is-active {
+    color: var(--color-primary);
+  }
+
+  .mobile-panel .auth-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .mobile-panel .auth-links__login {
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    text-align: center;
+  }
+}
+
+/* Tablet portrait ----------------------------------------- */
+@media (max-width: 900px) {
+  :root {
+    --fs-3xl: 2.6rem;
+    --space-8: 3.5rem;
+  }
+
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .hero__content {
+    text-align: center;
+  }
+
+  .hero__text {
+    margin-inline: auto;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__media {
+    max-width: 560px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .features__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .promo-grid,
+  .newsletter {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  .detail {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .detail__media {
+    max-width: 560px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-summary {
+    position: static;
+  }
+}
+
+/* Large phones: search moves to its own row --------------- */
+@media (max-width: 768px) {
+  .header__inner {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-block: var(--space-2);
+  }
+
+  .header__actions {
+    margin-left: auto;
+  }
+
+  .header__inner .search {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+    margin: 0 0 var(--space-3);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+
+  .section__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .promo,
+  .newsletter {
+    padding: var(--space-6);
+  }
+
+  .shop-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .shop-toolbar__search {
+    max-width: none;
+  }
+
+  .shop-toolbar__sort .select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Category chips scroll sideways instead of wrapping */
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(var(--space-5) * -1);
+    padding: 0 var(--space-5) var(--space-2);
+    scrollbar-width: thin;
+  }
+}
+
+/* Phones -------------------------------------------------- */
+@media (max-width: 560px) {
+  :root {
+    --fs-3xl: 2.1rem;
+    --fs-2xl: 1.6rem;
+    --space-8: 3rem;
+  }
+
+  .container {
+    padding-inline: var(--space-4);
+  }
+
+  .hero__card {
+    display: none;
+  }
+
+  .hero__actions .btn {
+    flex: 1;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+
+  .features__list {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .product-grid {
+    gap: var(--space-3);
+  }
+
+  .product-card__body {
+    padding: var(--space-3);
+  }
+
+  .product-card__actions {
+    grid-template-columns: 1fr;
+    padding: 0 var(--space-3) var(--space-3);
+  }
+
+  .chips {
+    margin-inline: calc(var(--space-4) * -1);
+    padding-inline: var(--space-4);
+  }
+
+  .results-bar {
+    flex-wrap: wrap;
+  }
+
+  .detail__purchase {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .qty {
+    justify-content: space-between;
+  }
+
+  .detail__add {
+    min-width: 0;
+  }
+
+  /* Cart rows: image | info | remove, then quantity + total underneath */
+  .cart-panel__head,
+  .cart-item {
+    padding-inline: var(--space-4);
+  }
+
+  .cart-item {
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "media info remove"
+      "media qty  total";
+    row-gap: var(--space-3);
+    column-gap: var(--space-3);
+    align-items: start;
+  }
+
+  .cart-item__media { grid-area: media; }
+  .cart-item__info { grid-area: info; }
+  .cart-item .qty { grid-area: qty; justify-self: start; }
+  .cart-item__total { grid-area: total; align-self: center; }
+  .cart-item__remove { grid-area: remove; justify-self: end; }
+
+  .cart-item__name {
+    font-size: var(--fs-sm);
+  }
+
+  .product-card__title {
+    font-size: var(--fs-sm);
+  }
+
+  .price__current {
+    font-size: var(--fs-base);
+  }
+
+  .newsletter__form {
+    flex-direction: column;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .toast-region {
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+}
+
+/* Authentication forms ------------------------------------ */
+@media (max-width: 560px) {
+  .auth-card {
+    padding: var(--space-5) var(--space-4);
+    border-radius: var(--radius-md);
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Checkout, confirmation & orders ------------------------- */
+@media (max-width: 900px) {
+  .confirm__meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .confirm__grid,
+  .order-card__body {
+    grid-template-columns: 1fr;
+  }
+
+  .order-card__head {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .order-card__status {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .checkout-panel,
+  .confirm {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .order-card__head,
+  .order-card__preview,
+  .order-card__details {
+    padding-inline: var(--space-4);
+  }
+
+  .confirm__actions .btn {
+    flex: 1 1 100%;
+  }
+}

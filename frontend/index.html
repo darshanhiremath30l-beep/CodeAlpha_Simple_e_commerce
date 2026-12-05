@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NovaCart - shop electronics, fashion, home essentials and more.">
+  <title>NovaCart | Modern Online Shopping</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body data-page="home">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Shared header is rendered by js/main.js (Layout.renderHeader) -->
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <span class="eyebrow">New season collection</span>
+          <h1 id="hero-title" class="hero__title">Shop smarter.<br>Live <span>brighter.</span></h1>
+          <p class="hero__text">
+            Discover quality electronics, fashion and home essentials at prices
+            you'll love, all in one place.
+          </p>
+          <div class="hero__actions">
+            <a href="products.html" class="btn btn--primary">Shop now</a>
+            <a href="#categories" class="btn btn--outline">Browse categories</a>
+          </div>
+        </div>
+
+        <div class="hero__media">
+          <img class="hero__img hero__img--tall"
+            src="http://127.0.0.1:5000/product-images/WomensClothing/dresses/21664722_1.jpg"
+            alt="Colourblocked A-Line Cotton Maxi Dress" width="700" height="980">
+          <img class="hero__img hero__img--small"
+            src="http://127.0.0.1:5000/product-images/Electronics/headphones/17743820_1.jpg"
+            alt="Truly Wireless Earbuds" width="500" height="500">
+          <img class="hero__img hero__img--small"
+            src="http://127.0.0.1:5000/product-images/Footwear/sports-shoes/17745816_1.jpg"
+            alt="Navy Blue Running Shoes" width="500" height="500">
+          <div class="hero__card">
+            <span class="hero__card-icon" aria-hidden="true">%</span>
+            <div>
+              <strong>Up to 40% off</strong>
+              <span>On selected items</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Store benefits -->
+    <section class="features" aria-label="Why shop with NovaCart">
+      <ul class="container features__list">
+        <li class="feature">
+          <span class="feature__icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" />
+              <circle cx="7" cy="18" r="1.6" />
+              <circle cx="17" cy="18" r="1.6" />
+            </svg>
+          </span>
+          <div>
+            <p class="feature__title">Free delivery</p>
+            <p class="feature__text">On orders above ₹999</p>
+          </div>
+        </li>
+        <li class="feature">
+          <span class="feature__icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </span>
+          <div>
+            <p class="feature__title">Easy returns</p>
+            <p class="feature__text">7-day return policy</p>
+          </div>
+        </li>
+        <li class="feature">
+          <span class="feature__icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="11" width="16" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+          </span>
+          <div>
+            <p class="feature__title">Secure checkout</p>
+            <p class="feature__text">Your data stays protected</p>
+          </div>
+        </li>
+        <li class="feature">
+          <span class="feature__icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+              <rect x="2" y="14" width="5" height="6" rx="2" />
+              <rect x="17" y="14" width="5" height="6" rx="2" />
+            </svg>
+          </span>
+          <div>
+            <p class="feature__title">Friendly support</p>
+            <p class="feature__text">Help whenever you need it</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Featured categories -->
+    <section id="categories" class="section" aria-labelledby="categories-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2 id="categories-title" class="section__title">Shop by category</h2>
+            <p class="section__subtitle">Find exactly what you're looking for.</p>
+          </div>
+          <a href="products.html" class="link-arrow">
+            View all products
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+        <!-- Filled from js/data.js via ApiService.getCategories() -->
+        <ul id="category-grid" class="category-grid"></ul>
+      </div>
+    </section>
+
+    <!-- Featured products -->
+    <section class="section section--alt" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2 id="featured-title" class="section__title">Featured products</h2>
+            <p class="section__subtitle">Handpicked favourites our customers love.</p>
+          </div>
+          <a href="products.html" class="link-arrow">
+            Shop all
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+        <!-- Filled from js/data.js via ApiService.getFeaturedProducts() -->
+        <div id="featured-products" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- Promotions -->
+    <section id="promo" class="section" aria-label="Current offers">
+      <div class="container promo-grid">
+        <article class="promo promo--primary">
+          <p class="promo__tag">Limited-time offer</p>
+          <h2 class="promo__title">Up to 40% off on electronics</h2>
+          <p class="promo__text">Headphones, smartwatches and more at our best prices this season.</p>
+          <a href="products.html?category=electronics" class="btn btn--light">Shop electronics</a>
+        </article>
+        <article class="promo promo--dark">
+          <p class="promo__tag">New arrivals</p>
+          <h2 class="promo__title">Fresh fashion picks</h2>
+          <p class="promo__text">Update your wardrobe with this season's essentials.</p>
+          <a href="products.html?category=fashion" class="btn btn--light">Explore fashion</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="newsletter" class="section" aria-labelledby="newsletter-title">
+      <div class="container">
+        <div class="newsletter">
+          <div>
+            <h2 id="newsletter-title" class="section__title">Get exclusive offers</h2>
+            <p class="section__subtitle">Subscribe for new arrivals, deals and members-only discounts.</p>
+          </div>
+          <div>
+            <form id="newsletter-form" class="newsletter__form" novalidate>
+              <label for="newsletter-email" class="visually-hidden">Email address</label>
+              <input id="newsletter-email" class="input" type="email" name="email" placeholder="Enter your email"
+                autocomplete="email" required aria-describedby="newsletter-note">
+              <button type="submit" class="btn btn--primary">Subscribe</button>
+            </form>
+            <p id="newsletter-note" class="newsletter__note" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer is rendered by js/main.js (Layout.renderFooter) -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

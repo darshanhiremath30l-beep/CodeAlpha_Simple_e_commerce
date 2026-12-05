@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | NovaCart</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="register">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Shared header is rendered by js/main.js (Layout.renderHeader) -->
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Register</span>
+        </nav>
+        <h1 id="page-title" class="page-hero__title">Create your account</h1>
+      </div>
+    </section>
+
+    <section class="section auth-section">
+      <div class="container">
+        <div class="auth-card auth-card--wide">
+          <div class="auth-card__head">
+            <h2 class="auth-card__title">Join NovaCart</h2>
+            <p class="auth-card__text">Create an account to shop faster and track every order.</p>
+          </div>
+          <p class="form-alert form-alert--info" data-auth-mode>
+            <strong>Demo mode:</strong> the backend isn't connected yet. Forms are validated in your browser only &mdash; no account is created, nobody is signed in and nothing is stored.
+          </p>
+          <form id="register-form" class="auth-form" novalidate>
+            <p class="form-alert" data-form-alert role="status" aria-live="polite" hidden></p>
+            <div class="form-field">
+              <label class="form-label" for="fullName">Full name <span class="form-required" aria-hidden="true">*</span></label>
+              <input class="input" type="text" id="fullName" name="fullName" autocomplete="name" required aria-describedby="fullName-error" maxlength="100" placeholder="Your full name">
+              <p class="form-error" id="fullName-error" data-error-for="fullName" aria-live="polite"></p>
+            </div>
+            <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="email">Email address <span class="form-required" aria-hidden="true">*</span></label>
+              <input class="input" type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error" inputmode="email" placeholder="you@example.com">
+              <p class="form-error" id="email-error" data-error-for="email" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="phone">Phone number <span class="form-optional">(optional)</span></label>
+              <input class="input" type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-error" inputmode="tel" placeholder="+91 98765 43210">
+              <p class="form-error" id="phone-error" data-error-for="phone" aria-live="polite"></p>
+            </div>
+            </div>
+            <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="password">Password <span class="form-required" aria-hidden="true">*</span></label>
+              <div class="password-field">
+                <input class="input" type="password" id="password" name="password" autocomplete="new-password" required data-password aria-describedby="password-hint password-error" minlength="8" maxlength="128">
+                <button type="button" class="password-toggle" data-toggle-password="password" aria-controls="password"></button>
+              </div>
+              <p class="form-hint" id="password-hint">At least 8 characters.</p>
+              <p class="form-error" id="password-error" data-error-for="password" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="confirmPassword">Confirm password <span class="form-required" aria-hidden="true">*</span></label>
+              <div class="password-field">
+                <input class="input" type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required data-password aria-describedby="confirmPassword-error">
+                <button type="button" class="password-toggle" data-toggle-password="confirmPassword" aria-controls="confirmPassword"></button>
+              </div>
+              <p class="form-error" id="confirmPassword-error" data-error-for="confirmPassword" aria-live="polite"></p>
+            </div>
+            </div>
+            <div class="form-field">
+              <label class="checkbox">
+                <input type="checkbox" name="terms" id="terms" required aria-describedby="terms-error">
+                <span>I agree to the NovaCart <strong>Terms of Service</strong> and <strong>Privacy Policy</strong>.</span>
+              </label>
+              <p class="form-error" id="terms-error" data-error-for="terms" aria-live="polite"></p>
+            </div>
+            <button type="submit" class="btn btn--primary btn--block">Create account</button>
+          </form>
+          <p class="auth-switch">Already have an account? <a href="login.html" class="form-link">Log in</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer is rendered by js/main.js (Layout.renderFooter) -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

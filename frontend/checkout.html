@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | NovaCart</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="checkout">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Shared header is rendered by js/main.js (Layout.renderHeader) -->
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Checkout</span>
+        </nav>
+        <h1 id="page-title" class="page-hero__title">Checkout</h1>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div id="checkout-empty" hidden></div>
+        <div id="checkout-layout" class="cart-layout checkout-layout" hidden>
+          <form id="checkout-form" class="checkout-form" novalidate aria-labelledby="page-title">
+            <p class="form-alert form-alert--info" data-checkout-mode hidden>
+              <strong>Demo mode:</strong> the NovaCart backend isn't connected. Placing an order creates a <strong>simulated demo order</strong> in this browser only &mdash; nothing is sent, charged or shipped.
+            </p>
+            <p class="form-alert" data-form-alert role="alert" hidden></p>
+
+            <fieldset class="checkout-panel">
+              <legend class="checkout-panel__title"><span class="checkout-step">1</span> Contact details</legend>
+              <div class="form-grid">
+                <div class="form-field form-field--full">
+                  <label class="form-label" for="fullName">Full name <span class="form-required" aria-hidden="true">*</span></label>
+                  <input class="input" type="text" id="fullName" name="fullName" autocomplete="name" required aria-describedby="fullName-error" maxlength="100">
+                  <p class="form-error" id="fullName-error" data-error-for="fullName" aria-live="polite"></p>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="email">Email address <span class="form-required" aria-hidden="true">*</span></label>
+                  <input class="input" type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error" inputmode="email" placeholder="you@example.com">
+                  <p class="form-error" id="email-error" data-error-for="email" aria-live="polite"></p>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="phone">Phone number <span class="form-required" aria-hidden="true">*</span></label>
+                  <input class="input" type="tel" id="phone" name="phone" autocomplete="tel" required aria-describedby="phone-error" inputmode="tel" placeholder="+91 98765 43210">
+                  <p class="form-error" id="phone-error" data-error-for="phone" aria-live="polite"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="checkout-panel">
+              <legend class="checkout-panel__title"><span class="checkout-step">2</span> Shipping address</legend>
+              <div class="form-grid">
+                <div class="form-field form-field--full">
+                  <label class="form-label" for="address1">Address line 1 <span class="form-required" aria-hidden="true">*</span></label>
+                  <input class="input" type="text" id="address1" name="address1" autocomplete="address-line1" required aria-describedby="address1-error" maxlength="200" placeholder="House no., street, area">
+                  <p class="form-error" id="address1-error" data-error-for="address1" aria-live="polite"></p>
+                </div>
+                <div class="form-field form-field--full">
+                  <label class="form-label" for="address2">Address line 2 <span class="form-optional">(optional)</span></label>
+                  <input class="input" type="text" id="address2" name="address2" autocomplete="address-line2" aria-describedby="address2-error" maxlength="200" placeholder="Apartment, landmark">
+                  <p class="form-error" id="address2-error" data-error-for="address2" aria-live="polite"></p>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="city">City <span class="form-required" aria-hidden="true">*</span></label>
+                  <input class="input" type="text" id="city" name="city" autocomplete="address-level2" required aria-describedby="city-error" maxlength="80">
+                  <p class="form-error" id="city-error" data-error-for="city" aria-live="polite"></p>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="state">State <span class="form-required" aria-hidden="true">*</span></label>
+                  <select class="select" id="state" name="state" autocomplete="address-level1" required aria-describedby="state-error">
+                    <option value="">Select state</option>
+                  </select>
+                  <p class="form-error" id="state-error" data-error-for="state" aria-live="polite"></p>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="pincode">PIN code <span class="form-required" aria-hidden="true">*</span></label>
+                  <input class="input" type="text" id="pincode" name="pincode" autocomplete="postal-code" required aria-describedby="pincode-error" inputmode="numeric" maxlength="6" placeholder="560001">
+                  <p class="form-error" id="pincode-error" data-error-for="pincode" aria-live="polite"></p>
+                </div>
+                <div class="form-field">
+                  <span class="form-label">Country</span>
+                  <p class="checkout-country">India</p>
+                </div>
+                <div class="form-field form-field--full">
+                  <label class="form-label" for="notes">Delivery notes <span class="form-optional">(optional)</span></label>
+                  <textarea class="input textarea" id="notes" name="notes" rows="3" maxlength="500" placeholder="Anything the courier should know"></textarea>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="checkout-panel">
+              <legend class="checkout-panel__title"><span class="checkout-step">3</span> Payment method</legend>
+              <div id="payment-options" class="pay-options" role="radiogroup" aria-describedby="payment-error"></div>
+              <p class="form-error" id="payment-error" data-error-for="payment" aria-live="polite"></p>
+            </fieldset>
+          </form>
+
+          <aside id="checkout-summary" class="cart-summary" aria-labelledby="summary-title"></aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer is rendered by js/main.js (Layout.renderFooter) -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

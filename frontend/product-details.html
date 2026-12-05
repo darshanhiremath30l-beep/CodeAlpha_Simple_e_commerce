@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Product details on NovaCart.">
+  <title>Product Details | NovaCart</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="product-details">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Shared header is rendered by js/main.js (Layout.renderHeader) -->
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <section class="section section--tight" aria-label="Product information">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="products.html">Products</a>
+          <span aria-hidden="true">/</span>
+          <a id="breadcrumb-category" href="products.html">Category</a>
+          <span aria-hidden="true">/</span>
+          <span id="breadcrumb-current" aria-current="page">Loading...</span>
+        </nav>
+
+        <!-- Rendered by Pages.productDetails from ?id= -->
+        <div id="product-detail"></div>
+      </div>
+    </section>
+
+    <section id="related-section" class="section section--alt" aria-labelledby="related-title" hidden>
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2 id="related-title" class="section__title">You may also like</h2>
+            <p class="section__subtitle">More products picked for you.</p>
+          </div>
+          <a href="products.html" class="link-arrow">
+            View all products
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div id="related-products" class="product-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer is rendered by js/main.js (Layout.renderFooter) -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

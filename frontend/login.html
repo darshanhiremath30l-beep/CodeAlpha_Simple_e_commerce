@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | NovaCart</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="login">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Shared header is rendered by js/main.js (Layout.renderHeader) -->
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Login</span>
+        </nav>
+        <h1 id="page-title" class="page-hero__title">Welcome back</h1>
+      </div>
+    </section>
+
+    <section class="section auth-section">
+      <div class="container">
+        <div class="auth-card">
+          <div class="auth-card__head">
+            <h2 class="auth-card__title">Log in to NovaCart</h2>
+            <p class="auth-card__text">Track orders, save your cart and check out faster.</p>
+          </div>
+          <p class="form-alert form-alert--info" data-auth-mode>
+            <strong>Demo mode:</strong> the backend isn't connected yet. Forms are validated in your browser only &mdash; no account is created, nobody is signed in and nothing is stored.
+          </p>
+          <form id="login-form" class="auth-form" novalidate>
+            <p class="form-alert" data-form-alert role="status" aria-live="polite" hidden></p>
+            <div class="form-field">
+              <label class="form-label" for="email">Email address <span class="form-required" aria-hidden="true">*</span></label>
+              <input class="input" type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error" inputmode="email" placeholder="you@example.com">
+              <p class="form-error" id="email-error" data-error-for="email" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="password">Password <span class="form-required" aria-hidden="true">*</span></label>
+              <div class="password-field">
+                <input class="input" type="password" id="password" name="password" autocomplete="current-password" required data-password aria-describedby="password-error">
+                <button type="button" class="password-toggle" data-toggle-password="password" aria-controls="password"></button>
+              </div>
+              <p class="form-error" id="password-error" data-error-for="password" aria-live="polite"></p>
+            </div>
+            <div class="form-row">
+              <label class="checkbox">
+                <input type="checkbox" name="remember" id="remember">
+                <span>Remember me</span>
+              </label>
+              <button type="button" class="form-link link-button" data-forgot-password>Forgot password?</button>
+            </div>
+            <button type="submit" class="btn btn--primary btn--block">Log in</button>
+          </form>
+          <p class="auth-switch">New to NovaCart? <a href="register.html" class="form-link">Create an account</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer is rendered by js/main.js (Layout.renderFooter) -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

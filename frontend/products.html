@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse all NovaCart products by category, price and name.">
+  <title>All Products | NovaCart</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="products">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Shared header is rendered by js/main.js (Layout.renderHeader) -->
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span id="breadcrumb-current" aria-current="page">All Products</span>
+        </nav>
+        <h1 id="page-title" class="page-hero__title">All Products</h1>
+      </div>
+    </section>
+
+    <section class="section shop" aria-label="Product catalogue">
+      <div class="container">
+        <!-- Search + sort -->
+        <div class="shop-toolbar">
+          <form class="shop-toolbar__search search" role="search">
+            <label for="product-search" class="visually-hidden">Search products</label>
+            <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="product-search" class="input" type="search" placeholder="Search by name, category or description..." autocomplete="off">
+          </form>
+
+          <div class="shop-toolbar__sort">
+            <label for="sort-select">Sort by</label>
+            <select id="sort-select" class="select">
+              <option value="featured">Recommended</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+              <option value="name-desc">Name: Z to A</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category filter chips (rendered by Pages.products) -->
+        <div id="category-filters" class="chips" role="group" aria-label="Filter by category"></div>
+
+        <div class="results-bar">
+          <p id="results-count" class="results-bar__count" role="status" aria-live="polite"></p>
+          <button type="button" id="clear-filters" class="btn btn--outline btn--sm" hidden>Clear filters</button>
+        </div>
+
+        <!-- Product grid (rendered by Pages.products) -->
+        <div id="product-list" class="product-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer is rendered by js/main.js (Layout.renderFooter) -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
