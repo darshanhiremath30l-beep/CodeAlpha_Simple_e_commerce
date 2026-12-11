@@ -5,54 +5,53 @@
  * Framework backend is connected. Field names are chosen to
  * map cleanly to future Django model / serializer fields.
  *
- * Images: placeholder photos from Unsplash (images.unsplash.com).
+ * Images: local product photos from product-images-main.
  */
 (function () {
-  const img = (id) =>
-    `https://images.unsplash.com/${id}?auto=format&fit=crop&w=600&q=80`;
+  const img = (relPath) => `http://127.0.0.1:5000/product-images/${relPath}`;
 
   const categories = [
     {
       id: 1,
       slug: "electronics",
       name: "Electronics",
-      description: "Audio, wearables and smart gadgets",
-      image: img("photo-1498049794561-7780e7231661"),
+      description: "Audio, wearables, mobile tech and smart gadgets",
+      image: img("Electronics/headphones/17743820_1.jpg"),
     },
     {
       id: 2,
       slug: "fashion",
       name: "Fashion",
-      description: "Everyday clothing and footwear",
-      image: img("photo-1490481651871-ab68de25d43d"),
+      description: "Everyday clothing, ethnic wear and footwear",
+      image: img("WomensClothing/dresses/21664722_1.jpg"),
     },
     {
       id: 3,
-      slug: "home-living",
+      slug: "home",
       name: "Home & Living",
-      description: "Furniture and décor for your space",
-      image: img("photo-1524758631624-e2822e304c36"),
+      description: "Bedding, furniture and décor for your space",
+      image: img("HomeAndLiving/bedsheets/18602872_1.jpg"),
     },
     {
       id: 4,
       slug: "beauty",
       name: "Beauty",
-      description: "Skincare, fragrance and self-care",
-      image: img("photo-1596462502278-27bfdc403348"),
+      description: "Skincare, haircare, fragrance and self-care",
+      image: img("BeautyAndPersonalCare/hair-accessory/21996616_1.jpg"),
     },
     {
       id: 5,
       slug: "sports",
       name: "Sports & Fitness",
-      description: "Gear for training and the outdoors",
-      image: img("photo-1517836357463-d25dfeac3438"),
+      description: "Gear for training, yoga and the outdoors",
+      image: img("SportsAndFitness/yoga-mats/18601682_1.jpg"),
     },
     {
       id: 6,
       slug: "accessories",
       name: "Accessories",
-      description: "Bags, eyewear and finishing touches",
-      image: img("photo-1553062407-98eeb64c6a62"),
+      description: "Bags, wallets, watches, eyewear and jewellery",
+      image: img("BagsAndWallets/backpacks/1376949_1.jpg"),
     },
   ];
 
@@ -68,7 +67,7 @@
       stock: 24,
       featured: true,
       badge: "Bestseller",
-      image: img("photo-1505740420928-5e560c06d30e"),
+      image: img("Electronics/headphones/19219056_1.jpg"),
       description:
         "Over-ear headphones with active noise cancellation, 30-hour battery life and plush memory-foam cushions.",
     },
@@ -83,7 +82,7 @@
       stock: 40,
       featured: true,
       badge: "New",
-      image: img("photo-1546868871-7041f2a55e12"),
+      image: img("Electronics/headphones/17743820_1.jpg"),
       description:
         "Track workouts, heart rate and sleep with a bright AMOLED display and 7-day battery.",
     },
@@ -98,7 +97,7 @@
       stock: 15,
       featured: true,
       badge: null,
-      image: img("photo-1526170375885-4d8ecf77b99f"),
+      image: img("Electronics/headphones/16193242_1.jpg"),
       description:
         "Point, shoot and print. A fun instant camera with built-in flash and selfie mirror.",
     },
@@ -113,7 +112,7 @@
       stock: 8,
       featured: false,
       badge: null,
-      image: img("photo-1496181133206-80ce9b88a853"),
+      image: img("Electronics/mobile-accessories/18932802_1.jpg"),
       description:
         "Lightweight 14-inch laptop with all-day battery, 16GB RAM and a fast 512GB SSD.",
     },
@@ -128,7 +127,7 @@
       stock: 60,
       featured: true,
       badge: "Sale",
-      image: img("photo-1542291026-7eec264c27ff"),
+      image: img("Footwear/sports-shoes/17745816_1.jpg"),
       description:
         "Breathable mesh upper and cushioned sole for everyday runs and casual wear.",
     },
@@ -143,7 +142,7 @@
       stock: 120,
       featured: false,
       badge: null,
-      image: img("photo-1521572163474-6864f9cf17ab"),
+      image: img("WomensClothing/dresses/21664722_1.jpg"),
       description:
         "Soft 100% cotton crew-neck tee with a relaxed fit. A wardrobe staple.",
     },
@@ -158,14 +157,14 @@
       stock: 35,
       featured: true,
       badge: null,
-      image: img("photo-1434389677669-e08b4cac3105"),
+      image: img("UnisexClothing/sweaters/18430170_1.jpg"),
       description:
         "Cosy knit sweater in a timeless silhouette, perfect for layering.",
     },
     {
       id: 301,
       name: "Modern Accent Sofa",
-      category: "home-living",
+      category: "home",
       price: 24999,
       originalPrice: 29999,
       rating: 4.6,
@@ -173,7 +172,7 @@
       stock: 5,
       featured: true,
       badge: "Limited",
-      image: img("photo-1555041469-a586c61ea9bc"),
+      image: img("HomeAndLiving/bedsheets/18602872_1.jpg"),
       description:
         "Mid-century inspired sofa with solid wood legs and stain-resistant upholstery.",
     },
@@ -188,7 +187,7 @@
       stock: 30,
       featured: true,
       badge: null,
-      image: img("photo-1585386959984-a4155224a1ad"),
+      image: img("BeautyAndPersonalCare/hair-accessory/21996616_1.jpg"),
       description:
         "A warm, long-lasting fragrance with notes of amber, vanilla and cedarwood.",
     },
@@ -203,7 +202,7 @@
       stock: 45,
       featured: false,
       badge: null,
-      image: img("photo-1556228578-8c89e6adf883"),
+      image: img("BeautyAndPersonalCare/hair-accessory/21996616_1.jpg"),
       description:
         "Cleanser, toner and moisturiser trio for a simple, effective daily routine.",
     },
@@ -218,7 +217,7 @@
       stock: 80,
       featured: false,
       badge: null,
-      image: img("photo-1601925260368-ae2f83cf8b7f"),
+      image: img("SportsAndFitness/yoga-mats/18601682_1.jpg"),
       description:
         "6mm cushioned mat with a textured grip surface and carry strap.",
     },
@@ -233,7 +232,7 @@
       stock: 70,
       featured: true,
       badge: "Sale",
-      image: img("photo-1572635196237-14b3f281503f"),
+      image: img("WatchesAndEyewear/sunglasses/17609480_1.jpg"),
       description:
         "UV400 polarized lenses in a lightweight frame for everyday sun protection.",
     },
@@ -248,7 +247,7 @@
       stock: 50,
       featured: false,
       badge: null,
-      image: img("photo-1553062407-98eeb64c6a62"),
+      image: img("BagsAndWallets/backpacks/1376949_1.jpg"),
       description:
         "Water-resistant backpack with padded laptop sleeve and quick-access pockets.",
     },
@@ -263,7 +262,7 @@
       stock: 22,
       featured: false,
       badge: null,
-      image: img("photo-1523275335684-37898b6baf30"),
+      image: img("BagsAndWallets/clutches/18193844_1.jpg"),
       description:
         "Clean dial, sapphire-coated glass and a genuine leather strap.",
     },

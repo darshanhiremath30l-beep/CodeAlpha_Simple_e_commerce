@@ -119,6 +119,8 @@
         ? raw.category.slug
         : raw.category_slug || raw.category;
       const original = raw.originalPrice ?? raw.original_price ?? raw.compare_at_price;
+      const rawImages = Array.isArray(raw.images) ? raw.images.filter(Boolean) : [];
+      const primaryImage = raw.image || raw.image_url || rawImages[0] || CONFIG.PLACEHOLDER_IMAGE;
       return {
         id: Number(raw.id),
         name: String(raw.name || "Untitled product"),
@@ -131,7 +133,8 @@
         stock: Math.max(0, Math.floor(num(raw.stock ?? raw.stock_quantity))),
         featured: Boolean(raw.featured ?? raw.is_featured),
         badge: raw.badge || "",
-        image: raw.image || raw.image_url || CONFIG.PLACEHOLDER_IMAGE,
+        image: primaryImage,
+        images: rawImages.length ? rawImages : [primaryImage],
         description: String(raw.description || ""),
       };
     },
@@ -334,11 +337,22 @@
           : "In stock";
       const stockClass = !inStock ? "is-out" : product.stock <= 5 ? "is-low" : "is-in";
 
+      const gallery = (product.images && product.images.length > 1 ? product.images : []).slice(0, 6);
+      const thumbsHtml = gallery.length
+        ? `<div class="detail__thumbs" role="group" aria-label="Product images">
+             ${gallery.map((src, idx) => `
+               <button type="button" class="detail__thumb${idx === 0 ? " is-active" : ""}" data-detail-thumb="${Utils.escapeHtml(src)}" aria-label="View image ${idx + 1}" aria-pressed="${idx === 0}">
+                 <img src="${Utils.escapeHtml(src)}" alt="" loading="lazy" width="80" height="80">
+               </button>`).join("")}
+           </div>`
+        : "";
+
       return `
         <div class="detail">
           <div class="detail__media">
             <img class="detail__img" src="${Utils.escapeHtml(product.image.replace("w=600", "w=1000"))}" alt="${name}" width="1000" height="1000">
             ${product.badge ? `<span class="${badgeClass}">${Utils.escapeHtml(product.badge)}</span>` : ""}
+            ${thumbsHtml}
           </div>
 
           <div class="detail__info">
@@ -1104,6 +1118,7 @@
       crumbCurrent.textContent = product.name;
       container.innerHTML = UI.productDetail(product);
       this.bindQuantitySelector(container, product.stock);
+      this.bindGalleryThumbs(container);
 
       // Related: same category first, then other products, max 4
       let all;
@@ -1122,6 +1137,23 @@
 
       relatedGrid.innerHTML = related.map((p) => UI.productCard(p)).join("");
       relatedSection.hidden = related.length === 0;
+    },
+
+    bindGalleryThumbs(scope) {
+      const mainImg = scope.querySelector(".detail__img");
+      const thumbs = scope.querySelectorAll("[data-detail-thumb]");
+      if (!mainImg || !thumbs.length) return;
+      scope.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-detail-thumb]");
+        if (!btn) return;
+        mainImg.src = btn.dataset.detailThumb;
+        delete mainImg.dataset.fallback;
+        thumbs.forEach((t) => {
+          const active = t === btn;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-pressed", String(active));
+        });
+      });
     },
 
     bindQuantitySelector(scope, max) {

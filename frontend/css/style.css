@@ -1308,6 +1308,43 @@ input {
   object-fit: cover;
 }
 
+.detail__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  background: var(--lav-50);
+}
+
+.detail__thumb {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  cursor: pointer;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.detail__thumb:hover {
+  transform: translateY(-2px);
+  border-color: var(--lav-400);
+}
+
+.detail__thumb.is-active {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--lav-200);
+}
+
+.detail__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .detail__media .badge {
   top: var(--space-4);
   left: var(--space-4);
